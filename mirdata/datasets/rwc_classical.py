@@ -54,7 +54,7 @@ import csv
 import os
 from typing import BinaryIO, Optional, TextIO, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 from smart_open import open

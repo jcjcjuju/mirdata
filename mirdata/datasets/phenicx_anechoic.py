@@ -47,7 +47,7 @@
 
 from typing import BinaryIO, Optional, TextIO, Tuple, cast
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 

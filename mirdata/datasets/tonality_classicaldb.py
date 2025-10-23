@@ -37,7 +37,7 @@ import csv
 import json
 from typing import Any, BinaryIO, Dict, Optional, TextIO, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 

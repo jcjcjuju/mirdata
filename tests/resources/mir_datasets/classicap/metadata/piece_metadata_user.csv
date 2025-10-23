@@ -1,0 +1,4 @@
+piece_id,movement,part_number,total_parts,source_part,pianist,audio_filename,original_audio_filename,has_audio_caption,has_theoretical_analysis
+000b4cd1_part01,Bach Fugue in A flat major,1,1,Part 1,Glenn Gould,000b4cd1_part01.wav,bach_fugue_original.wav,True,True
+00d1011d_part01,Beethoven Sonata Test,1,2,Part 1,Daniel Barenboim,00d1011d_part01.wav,beethoven_original.wav,True,True
+0427ce5d_part01,Mozart Sonata Test,1,5,Part 1,Vladimir Horowitz,0427ce5d_part01.wav,mozart_original.wav,True,True

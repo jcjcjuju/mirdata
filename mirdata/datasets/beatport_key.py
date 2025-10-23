@@ -29,7 +29,7 @@ import os
 import fnmatch
 import json
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 from smart_open import open
 

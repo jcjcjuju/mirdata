@@ -99,7 +99,7 @@ import json
 import os
 from typing import Optional, BinaryIO
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import h5py
 import numpy as np
 from smart_open import open

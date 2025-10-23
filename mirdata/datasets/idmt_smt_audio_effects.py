@@ -38,7 +38,7 @@ import librosa
 import numpy as np
 import xml.etree.ElementTree as ET
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 from typing import BinaryIO, Tuple, Optional
 from mirdata import download_utils, core, io
 from smart_open import open

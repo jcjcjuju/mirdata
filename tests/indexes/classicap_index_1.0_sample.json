@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "piece_metadata": [
+      "metadata/piece_metadata.csv",
+      "a5f822612a4d3d2d7a89603e5282b5ec"
+    ],
+    "piece_metadata_admin": [
+      "metadata/piece_metadata_admin.csv",
+      "a5f822612a4d3d2d7a89603e5282b5ec"
+    ],
+    "piece_metadata_user": [
+      "metadata/piece_metadata_user.csv",
+      "6675f2095d949252d1da7c4e5246b8f6"
+    ],
+    "readme": [
+      "metadata/README.md",
+      "8abf8e20281c6decb53ecaf6b5dac338"
+    ]
+  },
+  "tracks": {
+    "000b4cd1_part01": {
+      "audio": [
+        "audio/000b4cd1_part01.wav",
+        "50b834f2e1c2859360009af8923dfd33"
+      ],
+      "audio_caption": [
+        "annotation_audio_caption/000b4cd1_part01.caption.txt",
+        "535e2c99c309a1bad395e3299107974d"
+      ],
+      "theoretical_analysis": [
+        "annotation_theoretical_analysis/000b4cd1_part01.caption.txt",
+        "ac79b804de5259074ef9e21dd591a3df"
+      ]
+    },
+    "00d1011d_part01": {
+      "audio": [
+        "audio/00d1011d_part01.wav",
+        "50b834f2e1c2859360009af8923dfd33"
+      ],
+      "audio_caption": [
+        "annotation_audio_caption/00d1011d_part01.caption.txt",
+        "7cb642b3d6b009f38fc272c934543b52"
+      ],
+      "theoretical_analysis": [
+        "annotation_theoretical_analysis/00d1011d_part01.caption.txt",
+        "9236edfba985d3fe4ca544d4894471c1"
+      ]
+    },
+    "0427ce5d_part01": {
+      "audio": [
+        "audio/0427ce5d_part01.wav",
+        "a4661dd373c2192d8bca6679f2ce3ac6"
+      ],
+      "audio_caption": [
+        "annotation_audio_caption/0427ce5d_part01.caption.txt",
+        "5d4b388a96aa5936899170b66b21ba1a"
+      ],
+      "theoretical_analysis": [
+        "annotation_theoretical_analysis/0427ce5d_part01.caption.txt",
+        "399c576bb15dfae8244c57769c30c793"
+      ]
+    }
+  }
+}

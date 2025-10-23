@@ -47,7 +47,7 @@ from smart_open import open
 
 from mirdata import download_utils, core, io
 
-BIBTEX = """
+BIBTEX = r"""
 @inproceedings{DBLP:conf/ismir/HumphreyDM18,
   author    = {Eric Humphrey and
                Simon Durand and

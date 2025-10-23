@@ -14,7 +14,7 @@ import logging
 import os
 from typing import Optional, TextIO, List
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import numpy as np
 
 from mirdata import core, io, download_utils
@@ -22,11 +22,7 @@ from mirdata import core, io, download_utils
 try:
     import music21
 except ImportError:
-    logging.error(
-        "In order to use haydn_op20 you must have music21 installed. "
-        "Please reinstall mirdata using `pip install 'mirdata[haydn_op20]'"
-    )
-    raise ImportError
+    music21 = None  # type: ignore
 
 from mirdata.annotations import KeyData, ChordData
 
@@ -94,7 +90,7 @@ class Track(core.Track):
         self.title = os.path.splitext(self._track_paths["annotations"][0])[0]
 
     @core.cached_property
-    def score(self) -> music21.stream.Score:
+    def score(self):  # type: ignore
         return load_score(self.humdrum_annotated_path)
 
     @core.cached_property
@@ -118,8 +114,11 @@ class Track(core.Track):
         return load_chords_music21(self.humdrum_annotated_path)
 
     @core.cached_property
-    def duration(self) -> int:
-        return self.chords_music21[-1]["time"]
+    def duration(self) -> Optional[int]:
+        chords = self.chords_music21
+        if music21 is None or not chords:
+            return None
+        return chords[-1]["time"]
 
     @core.cached_property
     def midi_path(self) -> Optional[str]:
@@ -136,9 +135,11 @@ def _split_score_annotations(fhandle: TextIO):
         fhandle (str or file-like): path to hrm annotations
 
     Returns:
-        music21.stream.Score: score in music21 format
+        music21.stream.Score: score in music21 format or None if music21 is not installed
         list: list of roman numerals [(time in seconds, roman numeral)]
     """
+    if music21 is None:
+        return None, []  # Return None and empty list instead of raising error
     score = music21.converter.parse(fhandle.name, format="humdrum")
 
     rna = {rn.offset: rn for rn in list(score.flat.getElementsByClass("RomanNumeral"))}
@@ -208,6 +209,8 @@ def load_key(fhandle: TextIO, resolution=28):
 
     """
     keys = _load_key_base(fhandle, resolution)
+    if not keys or music21 is None:
+        return None
     start_times = [0]
     end_times = []
     key_names = [_format_key_string(str(keys[0]["key"]))]
@@ -257,6 +260,8 @@ def convert_and_save_to_midi(fpath: TextIO):
         str: midi file path
 
     """
+    if music21 is None:
+        return None
     midi_path = os.path.splitext(fpath.name)[0] + ".midi"
     score, _ = _split_score_annotations(fpath)
     score.write("midi", fp=midi_path)
@@ -317,6 +322,8 @@ def load_chords(fhandle: TextIO, resolution: int = 28):
 
     """
     chords = _load_chords_base(fhandle, resolution)
+    if not chords or music21 is None:
+        return None
     start_times, end_times, chord_names = [0], [], [str(chords[0]["chord"])]
     for ii, k in enumerate(chords):
         if str(k["chord"]) != chord_names[-1]:

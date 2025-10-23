@@ -35,11 +35,7 @@ from mirdata import core
 try:
     import music21
 except ImportError:
-    logging.error(
-        "In order to use cipi you must have music21 installed. "
-        "Please reinstall mirdata using `pip install 'mirdata[cipi]'"
-    )
-    raise ImportError
+    music21 = None  # type: ignore
 
 BIBTEX = """
 @article{Ramoneda2024,
@@ -156,6 +152,9 @@ class Track(core.Track):
     def scores(self) -> list:
         try:
             scores = [load_score(path, self._data_home) for path in self.musicxml_paths]
+        except ImportError:
+            # music21 is not installed, return empty list
+            return []
         except FileNotFoundError:
             raise FileNotFoundError(
                 "Some MusicXML files for track id {} not found. "
@@ -168,7 +167,7 @@ class Track(core.Track):
 
 def load_score(
     fhandle: str, data_home: str = "tests/resources/mir_datasets/cipi"
-) -> music21.stream.Score:
+):  # type: ignore
     """Load cipi score in music21 stream
 
     Args:
@@ -176,8 +175,13 @@ def load_score(
         data_home (str): path to cipi dataset
 
     Returns:
-        music21.stream.Score: score in music21 format
+        music21.stream.Score: score in music21 format or None if music21 is not installed
     """
+    if music21 is None:
+        raise ImportError(
+            "music21 is required for loading scores. "
+            "Please install it using: pip install music21"
+        )
     try:
         score = music21.converter.parse(os.path.join(data_home, fhandle))
     except:
@@ -214,3 +218,4 @@ class Dataset(core.Dataset):
                 f"Metadata {metadata_path} not found. Did you download the files?"
             )
         return dict(metadata_index)
+

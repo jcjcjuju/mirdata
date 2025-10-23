@@ -45,13 +45,13 @@
 import csv
 from typing import BinaryIO, Optional, TextIO, Tuple, List
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 
 from mirdata import download_utils, core, annotations, io
 
-BIBTEX = """
+BIBTEX = r"""
 @article{RosenzweigCWSGM20_DCS_TISMIR,
     author    = {Sebastian Rosenzweig and Helena Cuesta and Christof Wei{\ss} and Frank Scherbaum and Emilia G{\'o}mez and Meinard M{\"u}ller},
     title     = {{D}agstuhl {ChoirSet}: {A} Multitrack Dataset for {MIR} Research on Choral Singing},

@@ -42,7 +42,7 @@
 import json
 import os
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 
 from mirdata import download_utils, core, io
 

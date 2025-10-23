@@ -55,7 +55,7 @@
 import logging
 from typing import BinaryIO, Optional, TextIO, Tuple, Dict, List
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import json
 import librosa
 import numpy as np

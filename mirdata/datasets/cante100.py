@@ -50,7 +50,7 @@ import os
 import xml.etree.ElementTree as ET
 from typing import Optional, TextIO, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 from smart_open import open

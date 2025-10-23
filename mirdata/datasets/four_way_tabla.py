@@ -39,7 +39,7 @@ import librosa
 import numpy as np
 from typing import BinaryIO, Optional, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 
 from mirdata import annotations, core, download_utils, io
 

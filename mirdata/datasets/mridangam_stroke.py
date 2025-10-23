@@ -43,7 +43,7 @@
 
 import os
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 from typing import BinaryIO, Optional, Tuple

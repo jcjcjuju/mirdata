@@ -31,7 +31,7 @@ from smart_open import open
 
 from mirdata import annotations, core, download_utils, io
 
-BIBTEX = """
+BIBTEX = r"""
 @article{Plaja-Roglans-2023,
   author = {Plaja-Roglans, Gen{\'\i}s and Nuttall, Thomas and Pearson, Lara and Serra, Xavier and Miron, Marius},
   doi = {10.5334/tismir.137},

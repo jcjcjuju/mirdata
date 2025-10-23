@@ -33,7 +33,7 @@
 import csv
 import json
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 

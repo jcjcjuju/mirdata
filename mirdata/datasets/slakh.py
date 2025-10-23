@@ -29,12 +29,12 @@
 import os
 from typing import BinaryIO, Optional, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 import pretty_midi
 from smart_open import open
-import yaml
+import yaml  # type: ignore
 
 from mirdata import io, download_utils, core, annotations
 

@@ -21,7 +21,7 @@ import os
 import pickle
 from typing import BinaryIO, Optional, TextIO, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 from smart_open import open
@@ -38,11 +38,7 @@ from mirdata import io
 try:
     import DALI
 except ImportError as E:
-    logging.error(
-        "In order to use dali you must have dali-dataset installed. "
-        "Please reinstall mirdata using `pip install 'mirdata[dali]'"
-    )
-    raise
+    DALI = None  # type: ignore
 
 BIBTEX = """@inproceedings{Meseguer-Brocal_2018,
     Title = {DALI: a large Dataset of synchronized Audio, LyrIcs and notes, automatically created using teacher-student
@@ -185,24 +181,40 @@ class Track(core.Track):
         return self._track_metadata.get("metadata", {}).get("language")
 
     @core.cached_property
-    def notes(self) -> annotations.NoteData:
-        return load_annotations_granularity(self.annotation_path, "notes")
+    def notes(self) -> Optional[annotations.NoteData]:
+        try:
+            return load_annotations_granularity(self.annotation_path, "notes")
+        except ImportError:
+            return None
 
     @core.cached_property
-    def words(self) -> annotations.NoteData:
-        return load_annotations_granularity(self.annotation_path, "words")
+    def words(self) -> Optional[annotations.LyricData]:
+        try:
+            return load_annotations_granularity(self.annotation_path, "words")
+        except ImportError:
+            return None
 
     @core.cached_property
-    def lines(self) -> annotations.NoteData:
-        return load_annotations_granularity(self.annotation_path, "lines")
+    def lines(self) -> Optional[annotations.LyricData]:
+        try:
+            return load_annotations_granularity(self.annotation_path, "lines")
+        except ImportError:
+            return None
 
     @core.cached_property
-    def paragraphs(self) -> annotations.NoteData:
-        return load_annotations_granularity(self.annotation_path, "paragraphs")
+    def paragraphs(self) -> Optional[annotations.LyricData]:
+        try:
+            return load_annotations_granularity(self.annotation_path, "paragraphs")
+        except ImportError:
+            return None
 
     @core.cached_property
-    def annotation_object(self) -> DALI.Annotations:
-        return load_annotations_class(self.annotation_path)
+    def annotation_object(self):  # type: ignore
+        try:
+            return load_annotations_class(self.annotation_path)
+        except ImportError:
+            # DALI is not installed, return None
+            return None
 
     @property
     def audio(self) -> Optional[Tuple[np.ndarray, float]]:
@@ -240,9 +252,14 @@ def load_annotations_granularity(annotations_path: TextIO, granularity: str):
         granularity (str): one of 'notes', 'words', 'lines', 'paragraphs'
 
     Returns:
-        NoteData for granularity='notes' or LyricData otherwise
+        NoteData for granularity='notes' or LyricData otherwise, or None if DALI is not installed
 
     """
+    if DALI is None:
+        raise ImportError(
+            "dali-dataset is required for loading DALI annotations. "
+            "Please install it using: pip install dali-dataset"
+        )
     # We no longer need the try/except block here
     # If the file does not exist, we'll get an error in the decorator instead
     with gzip.open(annotations_path.name, "rb") as f:
@@ -272,9 +289,14 @@ def load_annotations_class(annotations_path):
         annotations_path (str): path to a DALI annotation file
 
     Returns:
-        DALI.annotations: DALI annotations object
+        DALI.annotations: DALI annotations object or None if DALI is not installed
 
     """
+    if DALI is None:
+        raise ImportError(
+            "dali-dataset is required for loading DALI annotations. "
+            "Please install it using: pip install dali-dataset"
+        )
     try:
         with gzip.open(annotations_path, "rb") as f:
             output = pickle.load(f)

@@ -68,7 +68,7 @@
 
 from typing import Optional, TextIO, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import json
 import librosa
 import numpy as np

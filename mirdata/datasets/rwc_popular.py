@@ -17,7 +17,7 @@ import csv
 import os
 from typing import Optional, TextIO, Tuple
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import numpy as np
 from smart_open import open
 

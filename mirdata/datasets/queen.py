@@ -33,7 +33,7 @@ import csv
 import os
 from typing import Tuple, TextIO, Optional, BinaryIO
 
-from deprecated.sphinx import deprecated
+from deprecated.sphinx import deprecated  # type: ignore
 import librosa
 import numpy as np
 

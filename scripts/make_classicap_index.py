@@ -3,7 +3,7 @@
 Script to create the Classicap dataset index.
 
 Run this script with:
-    python scripts/make_classicap_index.py "/Volumes/T7 Shield/SepThesisWork/Classicap_mini/Classicap_mini_v1"
+    python scripts/make_classicap_index.py "/Volumes/T7 Shield/SepThesisWork/Classicap_mini/Copyright_free_version_TEST"
 """
 
 import argparse
@@ -32,10 +32,7 @@ def make_classicap_index(dataset_data_path):
 
     # Create metadata entries
     metadata_files = {
-        "piece_metadata": "metadata/piece_metadata.csv",
-        "piece_metadata_admin": "metadata/piece_metadata_admin.csv",
-        "piece_metadata_user": "metadata/piece_metadata_user.csv",
-        "readme": "metadata/README.md",
+        "download_metadata": "metadata/download_metadata.csv",
     }
 
     index_metadata = {}
